@@ -3,31 +3,39 @@ import { WaterProduct, DeliveryTimeSlot } from './types';
 export const WATER_PRODUCTS: WaterProduct[] = [
   {
     id: 'water-1',
-    name: '纯净水',
+    name: '白家山泉桶装水',
     spec: '18.9L/桶',
-    price: 22,
-    description: '多层过滤，口感纯净，适合日常饮用',
+    price: 8,
+    unit: '桶',
+    description: '天然山泉水，清甜甘冽，适合家庭饮用',
+    image: '/images/water1.jpg',
   },
   {
     id: 'water-2',
-    name: '矿泉水',
-    spec: '18.9L/桶',
-    price: 25,
-    description: '天然弱碱性，富含多种矿物质',
+    name: '仙女水单瓶',
+    spec: '550ml/瓶',
+    price: 1.5,
+    unit: '瓶',
+    description: '便携单瓶装，随时随地补充水分',
+    image: '/images/water2.jpg',
   },
   {
     id: 'water-3',
-    name: '山泉水',
-    spec: '18.9L/桶',
-    price: 28,
-    description: '源自深层山泉，清甜甘冽',
+    name: '仙女水箱装（粉瓶）',
+    spec: '550ml×24瓶/箱',
+    price: 48,
+    unit: '箱',
+    description: '粉色瓶身，整箱囤货更划算',
+    image: '/images/water3.jpg',
   },
   {
     id: 'water-4',
-    name: '蒸馏水',
-    spec: '18.9L/桶',
-    price: 30,
-    description: '高温蒸馏，超纯水质',
+    name: '仙女水（蓝瓶）',
+    spec: '550ml×24瓶/箱',
+    price: 48,
+    unit: '箱',
+    description: '蓝色瓶身，整箱囤货更划算',
+    image: '/images/water4.jpg',
   },
 ];
 
@@ -49,10 +57,9 @@ export const ORDER_STATUS_MAP: Record<string, string> = {
 export const ADDRESS_LABELS = ['家', '公司', '父母家'];
 
 export const DISTRICTS = [
-  '朝阳区', '海淀区', '丰台区', '石景山区', '通州区',
-  '大兴区', '顺义区', '昌平区', '房山区', '西城区',
-  '东城区', '门头沟区', '平谷区', '怀柔区', '密云区',
-  '延庆区',
+  '城关镇', '玉都镇', '高平镇', '荔堡镇', '王村镇',
+  '窑店镇', '飞云镇', '丰台镇', '党原镇', '汭丰镇',
+  '太平镇', '罗汉洞乡', '泾明乡', '红河乡',
 ];
 
 export const ORDER_STATUS_TABS = [

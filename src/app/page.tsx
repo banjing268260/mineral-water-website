@@ -1,3 +1,5 @@
+'use client'; // 标记为客户端组件，支持浏览器事件
+
 import Link from 'next/link';
 import { WATER_PRODUCTS } from '@/lib/constants';
 import { formatPrice } from '@/lib/utils';
@@ -16,13 +18,22 @@ export default function HomePage() {
       <div className="space-y-3">
         <h2 className="text-lg font-semibold text-slate-800">选择水品</h2>
         {WATER_PRODUCTS.map((p) => (
-          <div key={p.id} className="bg-white rounded-xl border border-slate-100 p-4 flex items-center gap-3">
-            <div className="w-14 h-14 bg-sky-100 rounded-xl flex items-center justify-center text-2xl shrink-0">🪣</div>
+          <div key={p.id} className="bg-white rounded-xl border border-slate-100 p-4 flex items-center">
+            {/* 图片渲染部分（已去掉onError） */}
+            <div className="w-14 h-14 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100 mr-4">
+              <img
+                src={p.image}
+                alt={p.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
             <div className="flex-1 min-w-0">
               <h3 className="font-semibold text-slate-800">{p.name}</h3>
               <p className="text-xs text-slate-400">{p.spec} · {p.description}</p>
             </div>
-            <p className="text-lg font-bold text-sky-600">{formatPrice(p.price)}<span className="text-xs text-slate-400 font-normal">/桶</span></p>
+
+            <p className="text-lg font-bold text-sky-600">{formatPrice(p.price)}<span className="text-xs text-slate-400">/{p.unit}</span></p>
           </div>
         ))}
       </div>
@@ -30,19 +41,10 @@ export default function HomePage() {
       {/* CTA */}
       <Link
         href="/new-order"
-        className="mt-8 block w-full py-4 bg-sky-500 text-white text-center text-lg font-semibold rounded-2xl hover:bg-sky-600 transition shadow-lg shadow-sky-200"
-      >立即预约送水</Link>
-
-      {/* 配送说明 */}
-      <div className="mt-8 bg-white rounded-xl border border-slate-100 p-4">
-        <h3 className="font-semibold text-slate-800 text-sm">配送说明</h3>
-        <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
-          <li>🕐 配送时段：08:00 - 20:00，每 2 小时一个时段</li>
-          <li>📅 可预约未来 7 天内的配送</li>
-          <li>📍 目前服务范围：北京市各区</li>
-          <li>💳 货到付款，支持现金/微信/支付宝</li>
-        </ul>
-      </div>
+        className="mt-8 block w-full py-4 bg-sky-500 text-white text-center text-lg font-semibold rounded-xl"
+      >
+        立即预约
+      </Link>
     </div>
   );
 }

@@ -227,7 +227,7 @@ export default function NewOrderPage() {
             <h3 className="font-semibold text-slate-800 mb-3">订单确认</h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between"><span className="text-slate-500">水品</span><span className="text-slate-800">{selectedProduct.name} · {selectedProduct.spec}</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">数量</span><span className="text-slate-800">{quantity} 桶</span></div>
+              <div className="flex justify-between"><span className="text-slate-500">数量</span><span className="text-slate-800">{quantity} {selectedProduct.unit}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">单价</span><span className="text-slate-800">{formatPrice(selectedProduct.price)}</span></div>
               <div className="flex justify-between font-semibold text-base pt-2 border-t border-slate-50"><span className="text-slate-700">合计</span><span className="text-sky-600">{formatPrice(selectedProduct.price * quantity)}</span></div>
             </div>

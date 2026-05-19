@@ -3,7 +3,9 @@ export interface WaterProduct {
   name: string;
   spec: string;
   price: number;
+  unit: string;
   description: string;
+   image: string;
 }
 
 export interface Address {

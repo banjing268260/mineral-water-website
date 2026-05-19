@@ -10,7 +10,7 @@ export function generateOrderNo(existingNos: string[]): string {
 }
 
 export function formatPrice(price: number): string {
-  return `¥${price.toFixed(0)}`;
+  return `¥${price % 1 === 0 ? price.toFixed(0) : price.toFixed(1)}`;
 }
 
 export function formatDate(dateStr: string): string {

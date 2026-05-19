@@ -27,13 +27,17 @@ export default function WaterProductCard({ product, quantity, selected, onSelect
         </div>
       )}
       <div className="flex items-center gap-3">
-        <div className="w-16 h-16 bg-sky-100 rounded-xl flex items-center justify-center text-3xl shrink-0">
-          🪣
+        <div className="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover"
+          />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-slate-800">{product.name}</h3>
           <p className="text-xs text-slate-400 mt-0.5">{product.spec} · {product.description}</p>
-          <p className="text-sky-600 font-bold mt-1">{formatPrice(product.price)}<span className="text-xs text-slate-400 font-normal">/桶</span></p>
+          <p className="text-sky-600 font-bold mt-1">{formatPrice(product.price)}<span className="text-xs text-slate-400 font-normal">/{product.unit}</span></p>
         </div>
       </div>
       {selected && (
